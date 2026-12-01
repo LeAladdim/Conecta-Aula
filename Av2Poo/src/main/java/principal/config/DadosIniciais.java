@@ -29,7 +29,6 @@ public class DadosIniciais implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) {
-		// Se já tem disciplina no banco, os dados já foram criados antes
 		if (disciplinaRepository.count() > 0) {
 			return;
 		}
@@ -49,7 +48,6 @@ public class DadosIniciais implements CommandLineRunner {
 		Disciplina md = criarDisciplina("Matemática Discreta", "MD",
 				"Lógica, conjuntos, relações, funções e fundamentos matemáticos.");
 
-		// Mesma quantidade do front: POO 3, ED 2, BD 2, ES 2, WEB 2, MD 1 = 12 materiais
 		criarMaterial(poo, "Resumo dos 4 pilares da POO", "Abstração, encapsulamento, herança e polimorfismo com exemplos em Java.", TipoMaterial.RESUMO, 2);
 		criarMaterial(poo, "Slides - Padrões de Projeto", "Strategy, Observer e Singleton explicados com diagramas.", TipoMaterial.SLIDES, 9);
 		criarMaterial(poo, "Lista de exercícios - Herança", "15 exercícios de herança e classes abstratas.", TipoMaterial.LISTA_EXERCICIOS, 15);
@@ -70,7 +68,6 @@ public class DadosIniciais implements CommandLineRunner {
 	}
 
 	private Disciplina criarDisciplina(String nome, String sigla, String descricao) {
-		// save() faz o INSERT e devolve o objeto já com o id gerado pelo banco
 		return disciplinaRepository.save(new Disciplina(nome, sigla, descricao));
 	}
 
