@@ -18,14 +18,13 @@ import jakarta.persistence.OneToMany;
 @Entity
 public class Disciplina {
 
-	@Id // chave primária
-	@GeneratedValue(strategy = GenerationType.IDENTITY) // o banco gera o id sozinho (1, 2, 3...)
+	@Id 
+	@GeneratedValue(strategy = GenerationType.IDENTITY) 
 	private Long id;
 
 	@Column(nullable = false, length = 100)
 	private String nome;
 
-	// Sigla aparece no "ícone" do card (POO, ED, BD...)
 	@Column(length = 5)
 	private String sigla;
 
@@ -37,7 +36,6 @@ public class Disciplina {
 	@OneToMany(mappedBy = "disciplina")
 	private List<Material> materiais = new ArrayList<>();
 
-	// O JPA exige um construtor vazio
 	public Disciplina() {
 	}
 
@@ -50,8 +48,6 @@ public class Disciplina {
 	public int getQuantidadeMateriais() {
 		return materiais.size();
 	}
-
-	// ---------- getters e setters ----------
 
 	public Long getId() {
 		return id;
