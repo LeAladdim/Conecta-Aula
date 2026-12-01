@@ -27,8 +27,6 @@ public class DisciplinaController {
 		this.disciplinaService = disciplinaService;
 		this.pesquisaService = pesquisaService;
 	}
-
-	// Ex: http://localhost:8080/disciplinas/1   ({id} vem da URL)
 	@GetMapping("/disciplinas/{id}")
 	public String detalhes(@PathVariable Long id, Model model) {
 		Disciplina disciplina = disciplinaService.buscarPorId(id);
