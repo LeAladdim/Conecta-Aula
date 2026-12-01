@@ -36,13 +36,11 @@ public class Material {
 	@Column(nullable = false, length = 500)
 	private String descricao;
 
-	// Salva o nome do enum no banco ("SLIDES"), e não o número da posição
+	
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false)
 	private TipoMaterial tipo;
 
-	// Vários materiais pertencem a uma disciplina (N para 1).
-	// No banco vira a coluna "disciplina_id" (chave estrangeira).
 	@ManyToOne(optional = false)
 	private Disciplina disciplina;
 
@@ -60,12 +58,9 @@ public class Material {
 		this.dataPublicacao = LocalDateTime.now();
 	}
 
-	// A JSP não formata LocalDateTime sozinha, então deixamos a data pronta aqui
 	public String getDataFormatada() {
 		return dataPublicacao == null ? "" : dataPublicacao.format(FORMATO_DATA);
 	}
-
-	// ---------- getters e setters ----------
 
 	public Long getId() {
 		return id;
