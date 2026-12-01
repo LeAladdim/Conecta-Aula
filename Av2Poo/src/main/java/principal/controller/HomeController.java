@@ -25,9 +25,8 @@ public class HomeController {
 	// http://localhost:8080/
 	@GetMapping("/")
 	public String inicio(Model model) {
-		// Tudo que vai no "model" fica disponível na JSP: ${disciplinas}, ${totalMateriais}
 		model.addAttribute("disciplinas", disciplinaService.listarTodas());
 		model.addAttribute("totalMateriais", pesquisaService.contarMateriais());
-		return "index"; // abre /WEB-INF/index.jsp
+		return "index"; 
 	}
 }
