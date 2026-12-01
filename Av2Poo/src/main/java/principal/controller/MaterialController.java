@@ -30,16 +30,11 @@ public class MaterialController {
     public MaterialController(MaterialService materialService) {
         this.materialService = materialService;
     }
-
-    // GET /api/materiais                    -> todos
-    // GET /api/materiais?disciplina=BD      -> só os de Banco de Dados (aceita nome ou sigla)
     @GetMapping
     public List<MaterialEstudo> listar(@RequestParam(required = false) String disciplina) {
         return materialService.listar(disciplina);
     }
 
-    // POST /api/materiais   com o JSON  {"titulo": "...", "disciplina": "..."}
-    // Responde 201 (criado) ou 400 (dados errados) com a mensagem do erro
     @PostMapping
     public ResponseEntity<?> criar(@RequestBody MaterialEstudo material) {
         String erro = materialService.validar(material);
