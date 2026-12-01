@@ -25,9 +25,6 @@ public class PesquisaController {
 		this.pesquisaService = pesquisaService;
 		this.disciplinaService = disciplinaService;
 	}
-
-	// Ex: http://localhost:8080/materiais?busca=pilha&disciplina=2
-	// Os dois parâmetros são opcionais (required = false)
 	@GetMapping("/materiais")
 	public String pesquisar(@RequestParam(required = false) String busca,
 			@RequestParam(required = false) Long disciplina, Model model) {
@@ -36,8 +33,7 @@ public class PesquisaController {
 		model.addAttribute("disciplinas", disciplinaService.listarTodas()); // para o <select> de filtro
 		model.addAttribute("busca", Texto.limpar(busca));
 		model.addAttribute("disciplinaSelecionada", disciplina);
-
-		// Também mostra as disciplinas cujo nome bate com a busca
+		
 		if (disciplina == null) {
 			model.addAttribute("disciplinasEncontradas", disciplinaService.pesquisar(busca));
 		}
